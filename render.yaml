@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: python-ai-agent-api
+    env: docker
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-5.4-mini
+      - key: AUTH_SECRET
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: python-ai-agent-db
+          property: connectionString
+
+databases:
+  - name: python-ai-agent-db
+    databaseName: ai_agent
+    user: ai_agent
